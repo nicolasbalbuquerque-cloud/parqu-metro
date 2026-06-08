@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parquímetro Eletrônico Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+
+    <main class="parquimetro-card">
+        <header class="card-header">
+            <div class="status-led"></div>
+            <h1>Parquímetro Digital</h1>
+            <p>Selecione ou insira o valor para liberar o tempo</p>
+        </header>
+
+        <section class="grid-tarifas">
+            <div class="tarifa-box" onclick="preencherValor(1.00)">
+                <span class="tarifa-preco">R$ 1,00</span>
+                <span class="tarifa-tempo">30 minutos</span>
+            </div>
+            <div class="tarifa-box" onclick="preencherValor(1.75)">
+                <span class="tarifa-preco">R$ 1,75</span>
+                <span class="tarifa-tempo">60 minutos</span>
+            </div>
+            <div class="tarifa-box" onclick="preencherValor(3.00)">
+                <span class="tarifa-preco">R$ 3,00</span>
+                <span class="tarifa-tempo">120 min (Máx)</span>
+            </div>
+        </section>
+
+        <form id="form-parquimetro" onsubmit="event.preventDefault();">
+            <div class="grupo-input">
+                <label for="valor-inserido">Valor a Depositar (R$)</label>
+                <div class="input-wrapper">
+                    <span class="cifrão">R$</span>
+                    <input type="number" id="valor-inserido" step="0.01" min="0" placeholder="0,00" required>
+                </div>
+            </div>
+            <button type="button" id="btn-inserir">Confirmar Pagamento</button>
+        </form>
+
+        <div id="mensagem-alerta" class="alerta-erro oculto"></div>
+
+        <section id="ticket-saida" class="ticket-recibo oculto">
+            <div class="recibo-topo">
+                <h3>COMPROVANTE</h3>
+                <p>Estacionamento Rotativo</p>
+            </div>
+            <div class="recibo-corpo">
+                <div class="recibo-linha">
+                    <span>Tempo Autorizado:</span>
+                    <strong id="ticket-tempo">0 minutos</strong>
+                </div>
+                <div class="recibo-linha" id="linha-troco">
+                    <span>Troco Devolvido:</span>
+                    <strong id="ticket-troco">R$ 0,00</strong>
+                </div>
+            </div>
+            <div class="recibo-rodape">
+                <p>Insira o ticket no painel do veículo.</p>
+                <div class="codigo-barras"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
